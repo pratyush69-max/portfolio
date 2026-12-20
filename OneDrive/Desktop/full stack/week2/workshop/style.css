@@ -1,0 +1,377 @@
+/* Basic Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #1c1917;
+  background-color: #e4efd3; /* Soft Shrek swamp-green background */
+}
+
+img, video, audio {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: #3f6212;
+}
+
+/* 1. Header & Navigation (Flexbox) */
+header {
+  background-color: #1a2e05; /* Dark swamp green */
+  color: #fefce8;
+  padding: 20px 40px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 4px solid #78350f; /* Shrek's brown vest */
+}
+
+header h1 {
+  font-size: 26px;
+  color: #a3e635; /* Bright ogre green */
+}
+
+header p {
+  font-size: 14px;
+  color: #d9f99d;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+nav a {
+  color: #fefce8;
+  font-weight: bold;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+nav a:hover {
+  background-color: #365314;
+  color: #bef264;
+}
+
+/* 2. Hero Banner (Flexbox) */
+.hero {
+  background-color: #4d7c0f;
+  color: #fefce8;
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 15px;
+  border-bottom: 5px solid #78350f;
+}
+
+.hero h2 {
+  font-size: 32px;
+  max-width: 700px;
+}
+
+.hero p {
+  font-size: 17px;
+  max-width: 650px;
+  color: #ecfccb;
+}
+
+.hero-btn {
+  background-color: #78350f; /* Brown vest button */
+  color: #fefce8;
+  font-weight: bold;
+  padding: 12px 22px;
+  border-radius: 6px;
+}
+
+.hero-btn:hover {
+  background-color: #92400e;
+}
+
+/* 3. Main Content + Sidebar Layout (CSS Grid) */
+.content-layout {
+  width: 90%;
+  max-width: 1250px;
+  margin: 35px auto;
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+section {
+  background-color: #f3f8ea;
+  padding: 25px;
+  border-radius: 10px;
+  border: 2px solid #bef264;
+}
+
+#modules h2,
+#modules > p {
+  grid-column: span 3;
+}
+.section-header h2 {
+  font-size: 24px;
+  color: #1a2e05;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 2px solid #84cc16;
+}
+
+.section-header p {
+  color: #44403c;
+}
+
+/* 4. Course Modules Grid (CSS Grid) */
+#modules {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+article {
+  background-color: #e7f3d4;
+  border: 1px solid #a3e635;
+  border-radius: 8px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+article:hover {
+  border-color: #65a30d;
+  background-color: #d9f0b8;
+}
+
+/* Make the first workshop card span 2 columns */
+#modules article:first-of-type {
+  grid-column: span 2;
+  background-color: #d9f0b8;
+}
+article img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+article h3 {
+  font-size: 18px;
+  color: #1a2e05;
+}
+
+article p {
+  font-size: 14px;
+  color: #292524;
+}
+
+article a {
+  align-self: flex-start;
+  background-color: #3f6212;
+  color: #fefce8;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+article a:hover {
+  background-color: #78350f;
+}
+
+/* 5. Multimedia Lab (CSS Grid) */
+#multimedia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+#multimedia .section-header {
+  grid-column: span 2;
+}
+
+figure {
+  background-color: #e7f3d4;
+  padding: 18px;
+  border-radius: 8px;
+  border: 1px solid #a3e635;
+}
+
+figure img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+
+.shrek-figure img,
+#multimedia figure:last-of-type img {
+  height: auto;
+  max-height: 550px;
+  object-fit: contain;
+}
+figcaption {
+  font-size: 14px;
+  color: #1a2e05;
+  font-style: italic;
+}
+
+.media-box {
+  background-color: #e7f3d4;
+  padding: 18px;
+  border-radius: 8px;
+  border: 1px solid #a3e635;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.audio-box,
+#multimedia > div:last-of-type {
+  grid-column: span 2;
+}
+
+.media-box h3 {
+  font-size: 17px;
+  color: #1a2e05;
+}
+
+.media-box p {
+  font-size: 14px;
+  color: #292524;
+}
+
+video, audio {
+  width: 100%;
+  border-radius: 6px;
+}
+
+/* 6. Sidebar / Weekly Schedule */
+aside {
+  background-color: #f3f8ea;
+  padding: 22px;
+  border-radius: 10px;
+  border: 2px solid #bef264;
+  border-top: 5px solid #78350f;
+}
+
+aside h3 {
+  font-size: 20px;
+  color: #1a2e05;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #84cc16;
+}
+
+aside p {
+  font-size: 14px;
+  color: #44403c;
+  margin-bottom: 15px;
+}
+
+aside ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+aside li {
+  background-color: #e7f3d4;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #a3e635;
+  font-size: 14px;
+  color: #1a2e05;
+}
+
+aside li:hover {
+  border-color: #78350f;
+  background-color: #d9f0b8;
+}
+
+/* 7. Footer */
+footer {
+  background-color: #1a2e05;
+  color: #d9f99d;
+  text-align: center;
+  padding: 25px;
+  margin-top: 40px;
+  font-size: 14px;
+  border-top: 4px solid #78350f;
+}
+
+/* 8. Responsive Design: Tablet (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .content-layout {
+    grid-template-columns: 1fr;
+  }
+
+  #modules {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .section-header,
+  .featured-card {
+    grid-column: span 2;
+  }
+
+  #multimedia {
+    grid-template-columns: 1fr;
+  }
+
+  #multimedia .section-header,
+  .audio-box {
+    grid-column: span 1;
+  }
+}
+
+/* 9. Responsive Design: Mobile (max-width: 640px) */
+@media (max-width: 640px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  #modules {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header,
+  .featured-card {
+    grid-column: span 1;
+  }
+}
