@@ -1,4 +1,4 @@
-<?php
+ <?php
 require __DIR__ . '/connect.php';
 
 $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
